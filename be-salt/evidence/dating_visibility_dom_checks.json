@@ -1,0 +1,26 @@
+{
+  "body_has_exact": false,
+  "body_has_casefold": false,
+  "text_matches": [],
+  "button_count": 137,
+  "enabled_button_count": 115,
+  "disabled_button_count": 22,
+  "season_8_visible_detail_card_count": 15,
+  "identifier_sha256": "9e332832bc73e7a1e8d8323d8002ab7b9ead3e7d98816125d0a79a572aceb0a5",
+  "api_hide": true,
+  "api_field_names": [
+    "name",
+    "age",
+    "location",
+    "season",
+    "episode",
+    "image",
+    "hide"
+  ],
+  "api_age_type": "int",
+  "api_location_type": "str",
+  "api_episode_type": "int",
+  "api_record_count": 16,
+  "personal_values": "redacted",
+  "generated_at": "2026-11-28T15:04:58Z"
+}

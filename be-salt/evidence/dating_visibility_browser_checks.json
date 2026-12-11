@@ -1,0 +1,171 @@
+{
+  "requested_url": "https://www.be-salt.com/third-wheel-dates",
+  "api_url": "https://www.be-salt.com/api/getDatingContent",
+  "authenticated": false,
+  "external_requests_allowed": false,
+  "images_allowed": false,
+  "analytics_allowed": false,
+  "document_status": 200,
+  "api_status": 200,
+  "api_content_type": "application/json; charset=utf-8",
+  "api_bytes": 11875,
+  "api_sha256": "5971b876a281804321e172252e70a22cf12284b7cff47025fafa96c2b8e0abff",
+  "season": 8,
+  "season_api_record_count": 16,
+  "hidden_record_count": 1,
+  "identifier_sha256": "9e332832bc73e7a1e8d8323d8002ab7b9ead3e7d98816125d0a79a572aceb0a5",
+  "api_record": {
+    "field_names": [
+      "name",
+      "age",
+      "location",
+      "season",
+      "episode",
+      "image",
+      "hide"
+    ],
+    "hide": true,
+    "age_present": true,
+    "location_present": true,
+    "episode_present": true,
+    "season_present": true,
+    "name_present": true,
+    "image_present": true,
+    "personal_values": "redacted"
+  },
+  "ui_observation": {
+    "identifier_present_in_visible_text": false,
+    "target_found": false,
+    "target_tag": null,
+    "target_class": null,
+    "card_text": null,
+    "card_contains_age": false,
+    "card_contains_location": false,
+    "card_contains_episode": false,
+    "visible_detail_card_count": 15,
+    "visible_detail_labels": [
+      "Season 8: Episode 8",
+      "Season 8: Episode 8",
+      "Season 8: Episode 7",
+      "Season 8: Episode 7",
+      "Season 8: Episode 6",
+      "Season 8: Episode 6",
+      "Season 8: Episode 5",
+      "Season 8: Episode 4",
+      "Season 8: Episode 4",
+      "Season 8: Episode 3",
+      "Season 8: Episode 3",
+      "Season 8: Episode 2",
+      "Season 8: Episode 2",
+      "Season 8: Episode 1",
+      "Season 8: Episode 1"
+    ],
+    "body_text_length": 2510
+  },
+  "cookies": [],
+  "blocked_request_count": 19,
+  "blocked_origin_counts": {
+    "www.youtube.com": 1,
+    "storage.be-salt.com": 1,
+    "www.be-salt.com": 17
+  },
+  "blocked_requests": [
+    {
+      "url": "https://www.youtube.com/embed/0HxMfyWbTBQ",
+      "reason": "different_origin",
+      "resource_type": "document"
+    },
+    {
+      "url": "https://storage.be-salt.com/web-assets2/assets/img/third-wheel-dates/third-wheel-photo.jpg",
+      "reason": "different_origin",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=256,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Flogo.svg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fbanner_desktop.png",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=256,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fapp-store-button.svg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=256,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fplay-store-button.svg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=256,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Ffooter_logo.svg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FLuisa.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FEthan.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FRebecca3.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FPete3.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FIleri.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FNeil.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FFrank.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FHelena.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FGary.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FNatalie.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/cdn-cgi/image/width=1920,quality=65,format=auto/https%3A%2F%2Fstorage.be-salt.com%2Fweb-assets2%2Fassets%2Fimg%2Fthird-wheel-dates%2FDavid4.jpg",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "image"
+    },
+    {
+      "url": "https://www.be-salt.com/customscripts/script.js",
+      "reason": "nonessential_or_out_of_scope_fetch",
+      "resource_type": "script"
+    }
+  ],
+  "generated_at": "2026-11-28T15:03:49Z",
+  "method": "Fresh Playwright context; live same-origin document and API; external origins/images/analytics blocked; DOM compared with captured JSON; personal values redacted"
+}

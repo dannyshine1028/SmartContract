@@ -1,0 +1,77 @@
+{
+  "generated_at_utc": "2026-11-28T15:38:51.647038+00:00",
+  "method": "Fresh unauthenticated browser context per case; same-origin GET/HEAD only; images, analytics, external origins, Cloudflare image proxy, and non-GET methods blocked",
+  "browser_version": "159.0.8154.6",
+  "api": {
+    "url": "https://www.be-salt.com/api/getDatingContent",
+    "status": 200,
+    "bytes": 11875,
+    "sha256": "5971b876a281804321e172252e70a22cf12284b7cff47025fafa96c2b8e0abff",
+    "season_8_record_count": 16,
+    "hidden_record_count": 1,
+    "hidden_field_names": [
+      "age",
+      "episode",
+      "hide",
+      "image",
+      "location",
+      "name",
+      "season"
+    ],
+    "hidden_field_types": {
+      "age": "int",
+      "episode": "int",
+      "hide": "bool",
+      "image": "str",
+      "location": "str",
+      "name": "str",
+      "season": "int"
+    },
+    "hidden_identifier_sha256": "9e332832bc73e7a1e8d8323d8002ab7b9ead3e7d98816125d0a79a572aceb0a5"
+  },
+  "cases": [
+    {
+      "case": "visible_control",
+      "document_status": 200,
+      "query_identifier_sha256": "06b4f9360e803edbc0baa644a8597068305ec74436267ddafde5dc587a4bffaa",
+      "cookie_count": 0,
+      "blocked_request_count": 15,
+      "observation": {
+        "title": "SALT Third Wheel Dates",
+        "hidden_identifier_in_body_text": false,
+        "season_8_heading_present": false,
+        "season_8_visible_cards": null,
+        "profile_form_present": true
+      }
+    },
+    {
+      "case": "hidden_record",
+      "document_status": 200,
+      "query_identifier_sha256": "9e332832bc73e7a1e8d8323d8002ab7b9ead3e7d98816125d0a79a572aceb0a5",
+      "cookie_count": 0,
+      "blocked_request_count": 21,
+      "observation": {
+        "title": "SALT Third Wheel Dates",
+        "hidden_identifier_in_body_text": false,
+        "season_8_heading_present": true,
+        "season_8_visible_cards": 15,
+        "profile_form_present": false
+      }
+    },
+    {
+      "case": "invalid_control",
+      "document_status": 200,
+      "query_identifier_sha256": "ae6c712633dc3e8be8fde5c42a2cd3f6bb26ad600fc6eb5a29152826fe60ba44",
+      "cookie_count": 0,
+      "blocked_request_count": 22,
+      "observation": {
+        "title": "SALT Third Wheel Dates",
+        "hidden_identifier_in_body_text": false,
+        "season_8_heading_present": true,
+        "season_8_visible_cards": 15,
+        "profile_form_present": false
+      }
+    }
+  ],
+  "personal_values_printed": false
+}

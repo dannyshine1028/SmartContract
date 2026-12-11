@@ -1,0 +1,303 @@
+{
+  "program": "Be-Salt / SALT",
+  "policy_url": "https://www.be-salt.com/en/vulnerability-reporting",
+  "observed_at_utc": "2026-11-28",
+  "scope": {
+    "enabled_asset": "https://www.be-salt.com",
+    "interpretation": "Conservative same-origin web scope because the official policy has no explicit asset table",
+    "mobile_apps": "excluded by workspace policy",
+    "active_scanning": false,
+    "dos_testing": false,
+    "paid_resources": false,
+    "state_changing_production_tests": false,
+    "never_requested": [
+      "api.be-salt.com",
+      "table.be-salt.com",
+      "support.be-salt.com",
+      "storage.be-salt.com",
+      "nrb.ttm.mybluehost.me"
+    ]
+  },
+  "platform": {
+    "frontend": "Next.js Pages Router",
+    "next_build_id": "7vphis1OqH_pSarXJ3exy",
+    "browser_observed_next_version": "16.4.6",
+    "edge": "Cloudflare",
+    "cms": "Same-origin WordPress at /blog/",
+    "soft_404_behavior": "Random paths can return homepage-like HTTP 200; status alone is not evidence"
+  },
+  "assets": [
+    {
+      "asset": "https://www.be-salt.com",
+      "type": "web_application",
+      "authentication": "Public pages require no account; no researcher account was used",
+      "routes": [
+        {
+          "route": "/",
+          "function": "Public marketing homepage and navigation",
+          "authentication": "none",
+          "authorization": "public content",
+          "technique": "route inventory, client reference discovery, soft-404 baseline"
+        },
+        {
+          "route": "/third-wheel-dates",
+          "function": "Season accordion, participant cards, profile detail, and message form",
+          "authentication": "none",
+          "authorization": "Client-side selection excludes matched, disabled, and hidden records",
+          "technique": "Unauthenticated API/UI asymmetry; visible/hidden/invalid route controls",
+          "observation": "F1: API returns one hidden Season 8 record while the UI renders 15 of 16 records",
+          "related_apis": [
+            "/api/getDatingContent",
+            "/api/sendDatingMessage"
+          ],
+          "state_changing_api_called": false
+        },
+        {
+          "route": "/wingman",
+          "function": "Public Wingman participant listing and message form",
+          "authentication": "none",
+          "authorization": "Intended public content",
+          "technique": "Public response comparison",
+          "related_apis": [
+            "/api/getWingmanContent",
+            "/api/sendWingmanMessage"
+          ],
+          "state_changing_api_called": false
+        },
+        {
+          "route": "/premium",
+          "function": "Client-side premium/user-ID flow",
+          "authentication": "none observed for page load",
+          "authorization": "No cross-user effect proven",
+          "technique": "Client-code review; no real victim identifier tested",
+          "related_apis": [
+            "/api/validateUserId",
+            "/api/createCheckoutSessionStripe"
+          ],
+          "checkout_api_called": false
+        },
+        {
+          "route": "/premium7564834",
+          "function": "Alternate premium route discovered in build output",
+          "authentication": "none observed",
+          "authorization": "No additional privileged function proven",
+          "technique": "Route inventory"
+        },
+        {
+          "route": "/subscription-success",
+          "function": "Post-checkout UI state",
+          "authentication": "none observed",
+          "authorization": "Query parameter changes UI only in reviewed flow",
+          "technique": "State-transition review",
+          "observation": "No server-side entitlement bypass demonstrated"
+        },
+        {
+          "route": "/blog/",
+          "function": "Same-origin WordPress site",
+          "authentication": "Public reading; admin APIs reject unauthenticated callers",
+          "authorization": "wp/v2/users returned 401; administrative GETs returned 401/404",
+          "technique": "CMS inventory, REST route enumeration, plugin version triage, authentication controls",
+          "wordpress_rest_route_count": 684,
+          "xmlrpc_status": 403,
+          "observed_plugins": {
+            "translatepress": "3.4.1; patched for the reviewed issue",
+            "wordfence": "9.1.1; appears current",
+            "jetpack": "16.5-a.5; newer than fixed 16.3 for CVE-2026-106601 and CVE-2026-106602",
+            "all_in_one_wp_migration": "version unknown; backup endpoint returned 401; no exploit attempted"
+          }
+        }
+      ]
+    },
+    {
+      "asset": "https://www.be-salt.com/api",
+      "type": "same_origin_processing_api",
+      "routes": [
+        {
+          "route": "/api/getDatingContent",
+          "method": "GET",
+          "function": "Return all Dating seasons and participant records",
+          "authentication": "none",
+          "authorization": "No server-side filtering of the observed hidden record",
+          "technique": "Unauthenticated response inspection; field/count comparison",
+          "observation": "F1 confirmed: hidden participant fields returned",
+          "response_status": 200,
+          "response_bytes": 11875,
+          "response_sha256": "5971b876a281804321e172252e70a22cf12284b7cff47025fafa96c2b8e0abff"
+        },
+        {
+          "route": "/api/getWingmanContent",
+          "method": "GET",
+          "function": "Return public Wingman dates",
+          "authentication": "none",
+          "authorization": "Intended public content",
+          "technique": "Public response comparison",
+          "observation": "No unauthorized field boundary identified"
+        },
+        {
+          "route": "/api/getSubscriptionProductsStripe",
+          "method": "GET",
+          "function": "Return public subscription products and Stripe metadata",
+          "authentication": "none",
+          "authorization": "Intended public catalog",
+          "technique": "Response inspection",
+          "observation": "Four products; no secret identified"
+        },
+        {
+          "route": "/api/getStoryContent",
+          "method": "GET",
+          "function": "Return public stories",
+          "authentication": "none",
+          "authorization": "Intended public content",
+          "technique": "Parameter differential testing",
+          "observation": "38 stories; extra parameters ignored"
+        },
+        {
+          "route": "/api/getApplication",
+          "method": "GET",
+          "function": "Redirect to the mobile application link",
+          "authentication": "none",
+          "authorization": "Fixed destination",
+          "technique": "Marker-based redirect testing",
+          "observation": "Fixed onelink destination; not an open redirect"
+        },
+        {
+          "route": "/api/sendDatingMessage",
+          "method": "POST",
+          "function": "Submit a Dating participant message",
+          "authentication": "Not tested",
+          "authorization": "Not tested",
+          "technique": "State-changing endpoint deferred",
+          "called": false
+        },
+        {
+          "route": "/api/sendWingmanMessage",
+          "method": "POST",
+          "function": "Submit a Wingman message",
+          "authentication": "Not tested",
+          "authorization": "Not tested",
+          "technique": "State-changing endpoint deferred",
+          "called": false
+        },
+        {
+          "route": "/api/createCheckoutSessionStripe",
+          "method": "POST",
+          "function": "Create an external Stripe checkout session",
+          "authentication": "Not tested",
+          "authorization": "Not tested",
+          "technique": "External-resource creation deferred",
+          "called": false
+        },
+        {
+          "route": "/api/validateUserId",
+          "method": "POST",
+          "function": "Validate a user ID in the premium flow",
+          "authentication": "Not established",
+          "authorization": "No cross-user effect proven",
+          "technique": "Client-code review; no real victim ID tested"
+        },
+        {
+          "route": "/api/get-chatie-response",
+          "method": "POST",
+          "function": "Return chat responses using lt as linkupToken",
+          "authentication": "Token-like parameter accepted",
+          "authorization": "No victim token acquisition path or cross-user impact proven",
+          "technique": "Invalid-token and rendering review",
+          "observation": "Invalid lt became null; output rendered as text"
+        },
+        {
+          "route": "/api/submit-helpdesk-form",
+          "method": "POST",
+          "function": "Submit a helpdesk form with userId",
+          "authentication": "Not established",
+          "authorization": "Editable userId observed; no cross-user effect proven",
+          "technique": "Client-code and safe request review",
+          "called_with_real_victim_id": false
+        }
+      ]
+    },
+    {
+      "asset": "https://www.be-salt.com/customscripts/event",
+      "type": "analytics_collector",
+      "function": "Accept Plausible-compatible events including location.href",
+      "authentication": "none",
+      "authorization": "No downstream viewer boundary established",
+      "technique": "Fake-marker transmission and response inspection",
+      "observation": "HTTP 202 accepted reset/linkup markers; downstream viewer and R3 impact unproven",
+      "reportable": false
+    },
+    {
+      "asset": "https://www.be-salt.com/_next/data",
+      "type": "next_data_routes",
+      "function": "Serve Next.js page data, including token-bearing routes",
+      "authentication": "Varies by route",
+      "authorization": "Token-bearing responses observed private, no-cache, no-store",
+      "technique": "Cache-header and route review",
+      "observation": "No token exposure demonstrated"
+    }
+  ],
+  "external_references": [
+    {
+      "host": "storage.be-salt.com",
+      "use": "Images and static assets",
+      "requested": false,
+      "handling": "Blocked in browser PoCs and excluded from scope"
+    },
+    {
+      "host": "www.youtube.com",
+      "use": "Embedded Wingman media",
+      "requested": false,
+      "handling": "Blocked in browser validation"
+    },
+    {
+      "host": "onelink.to",
+      "use": "Fixed mobile application redirect",
+      "requested": false,
+      "handling": "Destination observed only; no navigation performed"
+    },
+    {
+      "host": "i6x2ba1loa0.typeform.com",
+      "use": "External signup form",
+      "requested": false,
+      "handling": "External service excluded"
+    },
+    {
+      "host": "Stripe",
+      "use": "Checkout and subscriptions",
+      "requested": false,
+      "handling": "No checkout session or paid resource created"
+    }
+  ],
+  "confirmed_findings": [
+    {
+      "id": "F1",
+      "title": "Unauthenticated API exposes a Dating participant hidden from the Season 8 UI",
+      "endpoint": "GET https://www.be-salt.com/api/getDatingContent",
+      "level": 3,
+      "reachability": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "severity": "Low",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "score": 5.3,
+      "status": "Submitted by responsible-disclosure email to legal@be-salt.com; verified in Sent Items; do not resubmit"
+    }
+  ],
+  "validation_method": {
+    "roles": [
+      "Architect",
+      "Adversary",
+      "Verifier"
+    ],
+    "rules": [
+      "Marker discipline",
+      "Body-diff rule; no status-only conclusions",
+      "Fresh browser context per route case",
+      "Exact-origin routing",
+      "External origins, images, analytics, and Cloudflare image proxy blocked during browser validation",
+      "No state-changing request",
+      "No personal values in final evidence"
+    ]
+  }
+}
