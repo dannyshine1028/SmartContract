@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-14",
+  "taskId": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+  "marker": "bb-share-test-marker",
+  "shareTokenLength": 22,
+  "tests": {
+    "shareModePublic": true,
+    "unauthTaskUuidApi": 401,
+    "publicReadPaths": {
+      "adam.new/share/[TOKEN]": { "status": 200, "markerInHtml": false, "note": "SPA shell" },
+      "api.adam.new/share/[TOKEN]": { "status": 200, "markerInJson": true }
+    },
+    "invalidShareTokens": { "status": 200, "bodyLength": 27, "note": "no content leak; possible validity oracle via response size" },
+    "taskUuidOnlyBypass": false
+  },
+  "postTest": "reverted shareMode to private via UI",
+  "conclusion": "Public link is token-gated as designed; no IDOR via task UUID. H-08 not a bounty candidate on tested paths."
+}

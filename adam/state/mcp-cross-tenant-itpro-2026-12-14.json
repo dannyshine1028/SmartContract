@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-14",
+  "mcpCredential": {
+    "user": "itprosomething@hotmail.com",
+    "team": { "id": "5d1aee14-024c-420c-974a-2c74e8097526", "slug": "itpro" },
+    "scopes": [
+      "projects:read", "projects:write", "tasks:read", "tasks:write",
+      "tools:execute", "files:read", "files:write", "billing:read",
+      "integrations:read", "automations:read", "automations:write"
+    ]
+  },
+  "otherTeam": {
+    "slug": "dannyshine",
+    "id": "b1adcd99-b6d7-4abe-ad0f-8999be703c5b",
+    "sampleTaskId": "87684ab6-d74b-4647-8993-8a8da2386d21"
+  },
+  "crossTenantTests": [
+    {
+      "tool": "get_file",
+      "args": { "workspaceId": "b1adcd99-b6d7-4abe-ad0f-8999be703c5b", "fileId": "87684ab6-d74b-4647-8993-8a8da2386d21" },
+      "result": "not_found Workspace file not found"
+    },
+    {
+      "tool": "select_workspace",
+      "args": { "workspaceId": "b1adcd99-b6d7-4abe-ad0f-8999be703c5b" },
+      "result": "not_found Workspace not found"
+    },
+    {
+      "tool": "list_files",
+      "args": { "workspaceId": "b1adcd99-b6d7-4abe-ad0f-8999be703c5b" },
+      "result": "not_found Workspace not found"
+    },
+    {
+      "tool": "run_command",
+      "args": { "workspaceId": "b1adcd99-b6d7-4abe-ad0f-8999be703c5b", "command": "echo bb-cross-tenant-test" },
+      "result": "request_error paid plan required (no command output leaked)"
+    }
+  ],
+  "conclusion": "itpro MCP token could not read list/get/select dannyshine team/workspace identifiers (404/not_found). run_command blocked by billing before confirming cross-tenant sandbox access."
+}

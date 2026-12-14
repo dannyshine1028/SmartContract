@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "endpoint": "https://adam.new/mcp",
+  "transport": "streamable-http",
+  "auth": "OAuth 2.1 PKCE + dynamic client registration",
+  "discovery": {
+    "protected_resource": "https://adam.new/.well-known/oauth-protected-resource/mcp",
+    "authorization_server": "https://adam.new/.well-known/oauth-authorization-server",
+    "issuer": "https://api.adam.new/auth"
+  },
+  "cursorConfigPath": "/home/user/.cursor/mcp.json",
+  "cursorConfig": {
+    "mcpServers": {
+      "adam": { "url": "https://adam.new/mcp" }
+    }
+  },
+  "docs": "https://docs.adam.new/mcp/connect#cursor",
+  "status": "connected_via_cursor_oauth",
+  "verifiedTools": ["list_workspaces", "list_devices", "list_integrations", "get_billing_summary"],
+  "baseline": {
+    "list_workspaces": "[]",
+    "list_devices": "[] (no desktop paired)",
+    "list_integrations": "catalog returned; no connections"
+  },
+  "nextStep": "H-02 cross-tenant: reconnect MCP choosing itpro team; H-03 scope-minimal second OAuth client"
+}
