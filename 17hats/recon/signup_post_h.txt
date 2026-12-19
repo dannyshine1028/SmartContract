@@ -1,0 +1,23 @@
+HTTP/2 400 
+date: Mon, 14 Dec 2026 01:43:40 GMT
+content-type: application/json; charset=utf-8
+set-cookie: AWSALB=b0yNUQBHiQDo92sgUg46rKQ9M73H2ygmCsfj8/z0KAq/R0uNOUa1ty5Oe3EFrDthfgxKYKGQj1hBLC6KBQjM7RCP1RHZp4RQCiUqPY9g8Pa06wbjqHOeyjov2Q9z; Expires=Mon, 21 Dec 2026 01:43:39 GMT; Path=/
+set-cookie: AWSALBCORS=b0yNUQBHiQDo92sgUg46rKQ9M73H2ygmCsfj8/z0KAq/R0uNOUa1ty5Oe3EFrDthfgxKYKGQj1hBLC6KBQjM7RCP1RHZp4RQCiUqPY9g8Pa06wbjqHOeyjov2Q9z; Expires=Mon, 21 Dec 2026 01:43:39 GMT; Path=/; SameSite=None; Secure
+server: nginx
+access-control-allow-credentials: true
+access-control-allow-headers: Cookie, Origin, X-Requested-With, Content-Type, Accept
+access-control-allow-origin: https://www.17hats.com
+vary: Origin
+x-17hats-update-threshold: 1
+x-17hats-updated: 2021-04-16 13:00:00
+set-cookie: plack_session=46d29bcfcafe9f69cd400153e95052848bcadbe6; path=/; expires=Mon, 21-Dec-2026 01:43:40 GMT; SameSite=Lax; secure; HttpOnly
+cache-control: no-cache, no-store, must-revalidate
+pragma: no-cache
+expires: -1
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+referrer-policy: same-origin,no-referrer-when-downgrade
+permissions-policy: fullscreen=(self)
+content-security-policy: default-src https:; style-src https: 'self' 'unsafe-inline'; script-src https: 'self' 'unsafe-inline' 'unsafe-eval'; font-src https: 'self' data:; img-src https: data: blob: 'self'; media-src https: data: blob: 'self'; connect-src https: wss: blob: 'self'; frame-ancestors 'self'
+

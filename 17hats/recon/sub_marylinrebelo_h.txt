@@ -1,0 +1,16 @@
+HTTP/2 302 
+date: Mon, 14 Dec 2026 01:59:48 GMT
+content-type: text/html
+content-length: 138
+location: https://marylinrebelo.17hats.com/portal/
+set-cookie: AWSALB=iEztIORgf4xEjRh5YB1pdrW14JGtele8N0AgVHHBCJc0OrTralsWJYyMyvc+hT6b4X0qRLWYY4+h+E9eNlCf96Lg2YBim4ej9QTLwuJZrHlwxVRdQnApxrliLvq2; Expires=Mon, 21 Dec 2026 01:59:48 GMT; Path=/
+set-cookie: AWSALBCORS=iEztIORgf4xEjRh5YB1pdrW14JGtele8N0AgVHHBCJc0OrTralsWJYyMyvc+hT6b4X0qRLWYY4+h+E9eNlCf96Lg2YBim4ej9QTLwuJZrHlwxVRdQnApxrliLvq2; Expires=Mon, 21 Dec 2026 01:59:48 GMT; Path=/; SameSite=None; Secure
+server: nginx
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+cache-control: no-cache
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: fullscreen=(self)
+content-security-policy: default-src https: data: 'unsafe-inline' 'unsafe-eval'; frame-ancestors *
+

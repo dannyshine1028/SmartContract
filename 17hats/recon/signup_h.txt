@@ -1,0 +1,21 @@
+HTTP/2 200 
+date: Mon, 14 Dec 2026 01:42:33 GMT
+content-type: text/html; charset=utf-8
+set-cookie: _cfuvid=1w4LIGFacF7RjVymEjHAM7Ir6bmh7GzBGBcfHOVuO8A-1797212553.2873542-1.0.1.1-L5Zmbxnf4Ac.a5P1kPxhXDQL64RTyBu1oPRfVklCJfE; HttpOnly; SameSite=None; Secure; Path=/; Domain=www.17hats.com
+cf-ray: a699833a0df25d14-TPE
+cf-cache-status: HIT
+age: 1634853
+last-modified: Mon, 14 Dec 2026 01:42:33 GMT
+link: <https://cdn.prod.website-files.com>; rel=preconnect; crossorigin, <https://cdn.prod.website-files.com/5fb453e0437ba3e5108c7389/css/automation-test-016ae1.shared.055195b28.css>; rel=preload; as=style; crossorigin; integrity="sha384-BVGVso3gZr6YG2VIFm/2aMVeWq1IIVuashMpS8GrqbqDEq2e28q0XbG5mLu7jMjS", <https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin
+server: cloudflare
+strict-transport-security: max-age=31536000
+vary: accept-encoding
+x-content-type-options: nosniff
+content-security-policy: frame-ancestors 'self'
+surrogate-control: max-age=2147483647
+surrogate-key: www.17hats.com 5fb453e0437ba3e5108c7389 pageId:5fc5b6ad2d63995d3efaa8a3 userSystems sp:95f55b150e3047321e241096d31c8f97
+x-frame-options: SAMEORIGIN
+x-lambda-id: f8903e21-fe1a-4ae0-ae2f-3b372466ce0f
+x-wf-region: us-east-1
+alt-svc: h3=":443"; ma=86400
+
