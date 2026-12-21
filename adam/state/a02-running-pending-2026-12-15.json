@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "A-02 running agent stop/continue + pending tool-calls/resolve",
+  "tasks": {
+    "shared": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+    "failed_with_tool_history": "87684ab6-d74b-4647-8993-8a8da2386d21",
+    "demo_viewer": "00000000-0000-4000-a000-000000000720"
+  },
+  "live_run_attempt": {
+    "blocker": "insufficient_credits",
+    "evidence": [
+      "POST queued-messages/send-all → 402 insufficient_credits (dannyshine, shared task)",
+      "billing overview: monthlyCredits 0, hasPaidPlan false",
+      "UI: monthly usage limit modal on send"
+    ],
+    "continue_payloads_tried": "5 variants → all 201 continued:false (no agent start)",
+    "poll_24s": "status remained completed, ownerRunState ok — never entered running"
+  },
+  "stop_continue_non_running": {
+    "dannyshine_owner_shared_idle": {
+      "POST messages/stop body {}": "201 success:true (prior matrix)",
+      "POST messages/stop no body": "400 Validation failed",
+      "POST messages/continue": "201 continued:false"
+    },
+    "dannyshine_owner_failed_task": {
+      "status": "failed",
+      "canStop": true,
+      "POST messages/stop body {}": "201 success:true",
+      "POST messages/continue": "402 insufficient_credits"
+    },
+    "demo_viewer": {
+      "POST stop/continue": "403 view-only"
+    },
+    "itpro_collaborator_prior": {
+      "shared_idle_stop": "201 success:true",
+      "viewer_continue": "403 view-only"
+    }
+  },
+  "tool_calls_resolve": {
+    "valid_body_schema": {
+      "works": "{ decision: 'approve', output: {} } OR { output: { approved: true|false } }",
+      "invalid": "{ decision alone } → 400 path output"
+    },
+    "stale_call_id_call_y95tMJjcj55j5LsVuqqpEzhG_from_failed_task": {
+      "same_task_resolve": "201 { settled: false }",
+      "cross_task_resolve_on_shared_url": "201 { settled: false }",
+      "interpretation": "Endpoint accepts request but does not settle non-pending / wrong-task binding — no tool execution observed"
+    },
+    "itpro_collaborator_resolve": {
+      "status": "done_2026-12-15",
+      "shared_stop": "201 success:true",
+      "shared_continue": "201 continued:false",
+      "shared_resolve_stale": "201 settled:false",
+      "viewer_agent_mutations": "403 view-only",
+      "send_all": "402 insufficient_credits",
+      "ownerRunState_on_shared": "insufficient_credits",
+      "artifact": "state/a02-itpro-agent-probe-2026-12-15.json"
+    }
+  },
+  "bounty_candidate": false,
+  "residual_risk": "True running + pending approval not reproduced without credits/Trial. Stale resolve + idle stop behave as no-ops (settled:false / success:true)."
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "H-10 HTML injection",
+  "session": "itpro collaborator (can-edit on shared task)",
+  "taskId": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+  "roleOnShared": "collaborator",
+  "canary": "bb-html-inj-20261215",
+  "reverted_title": "BB Share Test Marker",
+  "api_storage": {
+    "PATCH_title_bold": 200,
+    "stored_bold": "<b>bb-html-inj-20261215</b>",
+    "PATCH_title_img_breakout": 200,
+    "stored_alt": "\"><img src=x alt=\"bb-html-inj-20261215\">",
+    "revert": 200
+  },
+  "dom_inline_scan_bold": {
+    "documentTitle_unchanged_during_probe": "BB Share Test Marker",
+    "all_hits_escaped": true,
+    "any_rawB_or_rawImg": false,
+    "sample_esc": "&lt;b&gt;bb-html-inj-20261215",
+    "aria_label_escaped": "Open &lt;b&gt;bb-html-inj-20261215&lt;/b&gt;"
+  },
+  "dom_inline_scan_alt": {
+    "documentTitle_raw_string": "\"><img src=x alt=\"bb-html-inj-20261215\">",
+    "all_hits_escaped": true,
+    "any_rawImg_in_elements": false,
+    "sidebar_shows_escaped_entities": true
+  },
+  "viewer_task_patch_title": {
+    "taskId": "87684ab6-d74b-4647-8993-8a8da2386d21",
+    "status": 403,
+    "message": "You have view-only access to this chat"
+  },
+  "interpretation": "Collaborator can PATCH title with HTML; API stores literally. SPA renders task titles via escaped text (sidebar, task list, aria-label). document.title set to raw attacker string for img-breakout payload (browser tab text, not DOM HTML execution). No executable markup in scanned elements.",
+  "bounty_candidate": false,
+  "artifacts": [
+    "targets/adam/evidence/html-injection-probe-itpro.js"
+  ]
+}

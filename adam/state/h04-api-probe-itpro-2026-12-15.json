@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "H-04 SPA/API authz gaps for collaborator session",
+  "session": "itpro collaborator on dannyshine-owned task",
+  "billing_reads": {
+    "GET /billing/itpro/overview": 200,
+    "GET /billing/dannyshine/overview": 404,
+    "GET /billing/dannyshine/subscription/change": 404
+  },
+  "team_admin_reads": {
+    "GET /teams/dannyshine/members": 404,
+    "GET /teams/dannyshine/task-sharing": 404
+  },
+  "_serverFn": {
+    "status": "not_captured",
+    "note": "Static bundle uses POST /_serverFn/*; needs live Network hook during owner Share UI or billing checkout"
+  },
+  "high_value_untested_post": [
+    "POST /tasks/{id}/queued-messages/{id}/send-now",
+    "POST /tasks/{id}/tool-calls/{id}/resolve",
+    "PATCH /teams/{slug}/members/{id}/task-link-sharing",
+    "POST /billing/{slug}/subscription/change",
+    "POST /teams/{slug}/automations"
+  ],
+  "task_reads_collaborator": {
+    "GET /tasks/{sharedId}/sandbox": { "status": 200, "note": "sandbox metadata visible to collaborator; escape not tested" },
+    "GET /tasks/{sharedId}/models": 200
+  },
+  "status": "partial_negative_reads"
+}

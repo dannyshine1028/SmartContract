@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "H-10 HTML injection (title stored + chat markdown)",
+  "status": "partial_dannyshine_done",
+  "canary": "bb-html-inj-20261215",
+  "payloads": ["<b>bb-html-inj-20261215</b>", "\"><img src=x alt=\"bb-html-inj-20261215\">"],
+  "task": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+  "revert_title": "BB Share Test Marker",
+  "probe_script": "targets/adam/evidence/html-injection-probe-expr.txt",
+  "follow_up": ["itpro collaborator title PATCH + DOM", "public share preview if time"]
+}

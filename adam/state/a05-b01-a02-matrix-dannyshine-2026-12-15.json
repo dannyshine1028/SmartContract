@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "sessionLabel": "dannyshine_owner",
+  "sessionTeamSlugGuess": "dannyshine",
+  "foreignSlug": "itpro",
+  "ownSlug": "dannyshine",
+  "ts": "2026-12-15T05:44:29.792Z",
+  "A05_team_secrets_GET": {
+    "teams_itpro_all": "404 Team not found (credentials, developer-api-keys, oauth-connections, integrations, automations, developer-access, members)",
+    "teams_dannyshine_credentials": { "status": 200, "credentials": [] },
+    "teams_dannyshine_developer_api_keys": { "status": 403, "message": "Enterprise workspace required" },
+    "teams_dannyshine_members": { "status": 200, "len": 342 }
+  },
+  "B01_owner_invite": {
+    "POST_shared_viewer_itpro": { "status": 201, "collaboratorId": "c690bbd8-10df-4a6c-8900-ee33a0622159", "emailStatus": "not_required" },
+    "POST_shared_collaborator_itpro": { "status": 201, "sameId": true, "note": "Re-invite idempotent; script order viewer then collaborator — final role likely collaborator" }
+  },
+  "A02_owner_vs_itpro_collaborator": {
+    "shared_edit_idle": {
+      "continue": "201 continued:false (same as itpro Can edit)",
+      "stop": "201 success:true (same as itpro Can edit)",
+      "queued_send_fake": "201 sent:false (same)"
+    },
+    "viewer_task_87684_owner": {
+      "continue": "402 insufficient_credits (authz passed; billing gate — not 403)",
+      "stop": "201 success:true",
+      "compare_itpro_viewer": "itpro viewer gets 403 on continue — correct split"
+    },
+    "taskSnippet": { "role": "owner", "canStop": true, "status": "completed", "ownerRunState": "ok" }
+  },
+  "bounty_candidate": false
+}

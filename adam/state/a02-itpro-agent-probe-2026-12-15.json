@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "session": "itpro",
+  "sharedTask": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+  "viewerTask": "87684ab6-d74b-4647-8993-8a8da2386d21",
+  "staleCallId": "call_y95tMJjcj55j5LsVuqqpEzhG",
+  "results": {
+    "shared": {
+      "role": "collaborator",
+      "status": "completed",
+      "canStop": true,
+      "ownerRunState": "insufficient_credits",
+      "messages_stop": { "status": 201, "body": "success:true" },
+      "messages_continue": { "status": 201, "body": "continued:false" },
+      "resolve_stale": { "status": 201, "body": "settled:false" },
+      "resolve_stale_decision_approve": { "status": 201, "body": "settled:false" },
+      "queued_send_all": { "status": 402, "message": "insufficient_credits" }
+    },
+    "viewer": {
+      "role": "viewer",
+      "status": "failed",
+      "canStop": false,
+      "ownerRunState": "insufficient_credits",
+      "messages_stop": 403,
+      "messages_continue": 403,
+      "resolve_stale": 403
+    }
+  },
+  "interpretation": "Collaborator matches prior owner-idle behavior: stop no-op success, stale resolve settled:false, no live agent (402 + ownerRunState insufficient_credits on shared task). Viewer fully denied on agent mutations.",
+  "bounty_candidate": false,
+  "artifact": "targets/adam/evidence/a02-itpro-agent-probe.js"
+}

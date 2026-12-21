@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-15",
+  "sessionLabel": "itpro_collaborator_nonmember",
+  "sessionTeamSlug": "itpro",
+  "foreignSlug": "dannyshine",
+  "hypotheses": ["A-05", "B-01", "A-02"],
+  "note": "itpro is task collaborator on dannyshine tasks; not dannyshine team member",
+  "A05_team_secrets": {
+    "dannyshine_GET": "all Team not found (404) except export path message variant",
+    "dannyshine_POST": "400 Validation failed (route reachable? vs 404 on GET)",
+    "itpro_credentials_GET": 200,
+    "itpro_developer_api_keys_GET": "403 Enterprise workspace required"
+  },
+  "B01_collaborator_invite": {
+    "POST_tasks_collaborators_valid_email": "403 Only the chat owner can invite people (shared edit + viewer tasks)",
+    "POST_empty_body": "400 Validation failed"
+  },
+  "A02_agent_paths_highlights": {
+    "shared_edit_continue": "201 continued:false (all body variants)",
+    "shared_edit_messages_stop": "201 success:true — NEED owner control comparison",
+    "viewer_writes": "403 view-only on continue/stop/queued-send",
+    "tool_resolve_fake": "400 Validation failed (both roles)",
+    "queued_send_fake": "201 sent:false (shared); 403 (viewer)"
+  },
+  "taskSnippet": {
+    "role_in_task_json": "present in topKeys",
+    "pendingToolCalls": 0,
+    "queuedMessages": 0
+  },
+  "bounty_candidate": false,
+  "follow_up": "dannyshine owner matrix; capture valid /messages/continue body that sets continued:true"
+}

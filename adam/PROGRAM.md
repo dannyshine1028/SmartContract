@@ -6,7 +6,7 @@
 | 種別 | **Self-hosted bug bounty**（報酬表あり） |
 | 正本 URL | https://adam.new/bug-bounty |
 | IssueHunt | **未確認** — `issuehunt.io/programs/db5804cf-1391-483c-84ac-6d398dbce725` は API 上 **別ドメイン（oripaone.jp）** のプログラム。Adam 用の IssueHunt UUID は要ユーザー確認。 |
-| 確認日時 | 2026-12-14 JST |
+| 公式規約の再確認日 | 2026-12-15（JST） |
 | エンゲージメント種別 | Bug bounty（影響実証必須。スキャナーのみ・ベストプラクティス単体は不可） |
 
 ## 1. In Scope（正本: adam.new/bug-bounty）
@@ -55,7 +55,7 @@
 
 - **自分のアカウント・自分のデータのみ**でテスト。他者データに触れたら停止し報告。
 - データの持ち出し・サービス妨害・他ユーザーへの劣化禁止。
-- 公開開示は **修正の 90 日** 以降（協議）。
+- 公開前に、修正のための期間として **90 日** を確保する。
 - **1 レポート 1 Issue**、再現手順を明確に。
 
 連絡: `hello@adam.new`（バウンティフォームも `adam.new/bug-bounty`）。
@@ -98,7 +98,7 @@
 
 ## 8. 提出経路
 
-- フォーム: https://adam.new/bug-bounty
+- フォーム: https://adam.new/bug-bounty 。提出用アカウントは不要。報奨の受領や返信を希望する場合は連絡先メールアドレスを記載する。
 - メール: hello@adam.new
 
 ## 9. 作業ディレクトリ

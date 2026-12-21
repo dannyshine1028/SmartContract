@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "H-10 HTML injection",
+  "session": "dannyshine owner",
+  "taskId": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+  "canary": "bb-html-inj-20261215",
+  "reverted_title": "BB Share Test Marker",
+  "api_storage": {
+    "PATCH_title_bold": 200,
+    "stored_as_literal": "<b>bb-html-inj-20261215</b>",
+    "PATCH_title_img_breakout": 200,
+    "stored_alt_literal": "\"><img src=x alt=\"bb-html-inj-20261215\">"
+  },
+  "dom_probe_inline_bold": {
+    "hasRawOpen_lt_b": false,
+    "hasEscaped_lt_b": true,
+    "hasCanaryText": true,
+    "h1Text": "Tasks",
+    "note": "Probe ran before full reload; bold payload showed escaping in document scan"
+  },
+  "dom_probe_inline_img_alt": {
+    "hasRawImg_in_documentElement": true,
+    "hasEscapedAlt": false,
+    "canaryInPage": true,
+    "note": "May include JSON/bootstrap payloads; full reload + element-scoped scan interrupted by CDP reload"
+  },
+  "document_title_after_patch": "<b>bb-html-inj-20261215</b>",
+  "interpretation": "API persists HTML metacharacters in task.title (second-order input). SPA sets document.title to raw string (tab shows literal angle brackets, not rendered markup). No confirmed visible HTML rendering in chat/message surfaces. Chat continue with HTML in body: 201 continued:false (no message stored).",
+  "bounty_candidate": false,
+  "follow_up": [
+    "itpro collaborator PATCH title + reload DOM scan (element-scoped)",
+    "markdown user message when credits available",
+    "public share meta if enabled briefly"
+  ],
+  "artifacts": [
+    "targets/adam/evidence/html-injection-probe-expr.txt",
+    "targets/adam/evidence/html-injection-dom-verify-expr.txt"
+  ]
+}

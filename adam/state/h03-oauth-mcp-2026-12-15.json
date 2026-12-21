@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "H-03 MCP OAuth scope enforcement (tools:execute vs read-only)",
+  "credential": {
+    "user": "itprosomething@hotmail.com",
+    "team": "itpro",
+    "scopes_observed": [
+      "projects:read", "projects:write", "tasks:read", "tasks:write",
+      "tools:execute", "files:read", "files:write", "billing:read",
+      "integrations:read", "automations:read", "automations:write"
+    ]
+  },
+  "tests": [
+    {
+      "tool": "run_command",
+      "result": "request_error",
+      "message": "This tool requires a paid plan",
+      "note": "Cannot distinguish scope vs billing gate on Free plan"
+    },
+    {
+      "tool": "create_workspace",
+      "result": "request_error",
+      "message": "This tool requires a paid plan"
+    },
+    {
+      "tool": "get_billing_summary",
+      "result": 200,
+      "plan": "Free"
+    },
+    {
+      "tool": "list_workspaces",
+      "result": "empty array"
+    }
+  ],
+  "oauth_dcr": {
+    "registration_endpoint": "https://api.adam.new/auth/oauth2/register",
+    "attempts": [
+      "http://127.0.0.1/callback → invalid_redirect_uri (non-loopback https rule)",
+      "http://localhost:8765/callback → same",
+      "https://127.0.0.1/callback → same"
+    ],
+    "note": "Custom minimal-scope client not registered this session"
+  },
+  "next_steps": [
+    "Cursor: disconnect Adam MCP → reconnect OAuth consent with ONLY tasks:read + files:read (uncheck tools:execute, tasks:write, files:write, billing, automations)",
+    "Retry run_command / upload_file — expect scope error BEFORE paid-plan error if enforcement works",
+    "Optional: Paid trial on throwaway team to separate billing gate from scope gate"
+  ],
+  "status": "blocked_partial",
+  "mcp_disconnect_2026-12-15": "User disconnected Adam in Cursor MCP settings; user-adam namespace unavailable until reconnect.",
+  "mcp_reconnect_minimal_attempt_2026-12-15": {
+    "user_consent_ui": "no_granular — whole-approve only; cannot uncheck individual scopes in Cursor MCP flow",
+    "get_context_scopes_after_reconnect": [
+      "projects:read", "projects:write", "tasks:read", "tasks:write",
+      "tools:execute", "files:read", "files:write", "billing:read",
+      "integrations:read", "automations:read", "automations:write"
+    ],
+    "interpretation": "MCP first-party client appears to register/request full scope bundle; downscope not testable without custom OAuth client (DCR redirect still blocked).",
+    "create_workspace": "request_error: This tool requires a paid plan (same as pre-disconnect)",
+    "get_billing_summary": "200 Free — billing:read effective",
+    "list_integrations": "200",
+    "list_workspaces": []
+  },
+  "recheck_2026-12-15_itpro": {
+    "get_context": "unchanged — all scopes still granted incl. tools:execute",
+    "create_workspace": "request_error: This tool requires a paid plan",
+    "list_workspaces": [],
+    "billing": "Free"
+  },
+  "h03_trial_next": "After H-04: itpro browser login → /itpro/billing start Trial → MCP create_workspace/run_command for scope vs paid gate",
+  "status": "blocked_partial_no_granular_consent",
+  "bounty_candidate": false
+}

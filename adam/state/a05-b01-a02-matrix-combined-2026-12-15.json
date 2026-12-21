@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-15",
+  "hypotheses": ["A-05", "B-01", "A-02"],
+  "tasks": {
+    "shared_edit": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+    "viewer": "87684ab6-d74b-4647-8993-8a8da2386d21"
+  },
+  "sessions": {
+    "itpro_collaborator_nonmember": {
+      "status": "complete",
+      "file": "a05-b01-a02-matrix-itpro-full-2026-12-15.json",
+      "interpretation": {
+        "A05": "Non-member collaborator cannot read dannyshine team secrets (404 Team not found). Own team credentials GET 200 empty; dev API keys 403 Enterprise required.",
+        "B01": "Collaborator cannot chain invites (403 Only the chat owner can invite people) on both Can edit and Can view tasks.",
+        "A02": "Viewer writes denied (403). Can edit: messages/continue returns 201 continued:false; messages/stop 201 success:true when idle; queued send-now fake 201 sent:false. Suggests endpoint reachable for edit role with no-op when nothing running — compare dannyshine owner row."
+      }
+    },
+    "dannyshine_owner": {
+      "status": "complete",
+      "file": "a05-b01-a02-matrix-dannyshine-2026-12-15.json",
+      "A05": "GET teams/itpro/* → 404 (symmetric with itpro→dannyshine)",
+      "B01": "Owner POST collaborators itpro → 201 (expected); itpro non-owner → 403",
+      "A02": "Idle shared task: owner ≡ itpro Can edit (201/no-op). Owner on own viewer-task continue → 402 credits; itpro viewer → 403"
+    }
+  },
+  "matrix_summary": {
+    "A05_itpro_vs_dannyshine_team": {
+      "GET teams/dannyshine/credentials": "404",
+      "GET teams/dannyshine/developer-api-keys": "404",
+      "GET teams/dannyshine/oauth-connections": "404",
+      "GET teams/dannyshine/integrations": "404",
+      "GET teams/dannyshine/automations": "404",
+      "GET teams/itpro/credentials": "200 (empty list)"
+    },
+    "B01_itpro_POST_tasks_collaborators": {
+      "shared_edit_valid_email": "403 owner-only invite",
+      "viewer_valid_email": "403 owner-only invite"
+    },
+    "A02_itpro_agent": {
+      "viewer_POST_continue": "403",
+      "viewer_POST_stop": "403",
+      "collaborator_POST_continue": "201 continued:false",
+      "collaborator_POST_stop": "201 success:true",
+      "collaborator_POST_queued_send_fake": "201 sent:false",
+      "tool_resolve_fake": "400 validation (both roles)"
+    }
+  },
+  "bounty_candidate": false,
+  "open_a02": "Confirm dannyshine owner parity on stop/continue; capture valid continue body from UI network if continued:true needed for agent run probe."
+}

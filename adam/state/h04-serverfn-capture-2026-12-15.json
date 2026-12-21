@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-15",
+  "hypothesis": "H-04 SPA _serverFn vs api.adam.new authz (share/billing/members)",
+  "session_owner": "dannyshine",
+  "capture_method": "performance.getEntriesByType('resource') + fetch replay during Share Task / Billing UI",
+  "serverFn_observed": {
+    "transport": "GET https://adam.new/_serverFn/{sha256}?payload={serialized} (TanStack serverFn RPC)",
+    "share_ui": [
+      "6e3a0c73aefbb679d008c3fffcb2cf91459a9dfa72ba1e0bd587d0ca3ac3d754",
+      "bb38d4ac2676621c59c125267befb8b6b18ec70f26d6148b31f617d7f4eac45f",
+      "5765641aae6b3815b95e53bdd263e41297e9ebd4b8cec7cef4e122d77f864ec0",
+      "5adceeb428c677a5b5363cc7318779e486a6cdc544543c274c758e9fe9d92868",
+      "62cc51e03acc87f147e8d4df0024ba6260d5b23c3e5c3b02e8a7d9fa47074ed8",
+      "f562d0dfb496d520cbd601b20a37de9934bf4715a182b5a0b41ed2d61d205358",
+      "33c67f7f3583ce46d0129cb3b92aedc43f31faa6f35dedcffa4fa83c8ec5a62c",
+      "f1da3243b7e069edd2e166300697b0bbadc797e4f86d14b438756304b3b30c05"
+    ],
+    "billing_ui": [
+      "3373030067bce0737b6e253011d51077a4c09b9b3b8a60821347d5c4f3425b7e",
+      "041e479c9f86b8b44cc18bd5e049922baf9ef72e2d44d43a7711b076e70f89b4"
+    ],
+    "notes": {
+      "041e479c…": "payload slug → team/workspace metadata (~552B for dannyshine)",
+      "f562d0df…": "payload teamSlug+taskId → task files listing",
+      "5adceeb4…": "payload teamSlug → integrations catalog (~61KB)",
+      "collaborators": "Share panel also uses GET api.adam.new/tasks/{id}/collaborators (REST)"
+    }
+  },
+  "cross_slug_replay_owner_session": {
+    "api_members": { "dannyshine": 200, "itpro": 404 },
+    "api_billing_overview": { "dannyshine": 200, "itpro": 404 },
+    "serverFn_041e479c_slug": { "dannyshine": 200, "itpro": 500, "itpro_body": "HTTPError" }
+  },
+  "cross_slug_replay_itpro_session": {
+    "api_members": { "itpro": 200, "dannyshine": 404 },
+    "api_billing_overview": { "itpro": 200, "dannyshine": 404 },
+    "serverFn_041e479c_slug": { "itpro": 200, "dannyshine": 500 },
+    "serverFn_f562d0df_task_files": {
+      "shared_task_9cd9_collaborator": { "status": 200, "len": 989 },
+      "private_task_87684_viewer": { "status": 200, "len": 980, "note": "Can view collaborator — aligns with REST file read" },
+      "unknown_task_uuid": { "status": 200, "len": 278, "note": "RPC error payload, not file leak" }
+    }
+  },
+  "interpretation": "No SPA-only bypass for team billing/members across WS. _serverFn task file listing keys off task access, not spoofed teamSlug alone for foreign WS admin.",
+  "bounty_candidate": false
+}

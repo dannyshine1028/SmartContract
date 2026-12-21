@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-15",
+  "session": "itpro",
+  "trial": {
+    "api_trialEligible": false,
+    "api_trialBlocked": null,
+    "ui_billing": "Free plan; Upgrade + Add payment method only (no Start trial CTA)",
+    "monthlyCredits": 0,
+    "subscription": null,
+    "a02_live_run_blocked": "same as dannyshine — insufficient_credits on send-all; ownerRunState insufficient_credits on shared collaborator view"
+  },
+  "oauth_dcr": {
+    "register_request_scope": "tasks:read files:read",
+    "register_status": 201,
+    "client_id": "qExOLamUBsJyGnNVrjhJsDcxvofKkCIm",
+    "registered_client_scope_field": "full bundle (openid profile email offline_access + all Adam API scopes) — server expands client metadata; not the granted token scope",
+    "redirect_uri": "https://example.com/callback"
+  },
+  "oauth_consent": {
+    "authorize_scope_param": "tasks:read",
+    "consent_permissions_ui": ["List tasks, task status, and task messages."],
+    "granular_ui": true,
+    "note": "Contrasts with Cursor MCP reconnect (whole-approve only)"
+  },
+  "token_exchange_tasks_read_only": {
+    "token_status": 200,
+    "scope_granted": "tasks:read",
+    "PATCH_task_title": { "status": 401, "message": "Unauthorized" },
+    "GET_billing_overview": { "status": 401 },
+    "GET_tasks_list_no_teamSlug": { "status": 400, "validation": "teamSlug required" },
+    "GET_task_by_id": { "status": 401 },
+    "note": "Write/billing denied as expected for downscoped token. Task read via bearer inconclusive in one shot (401 on by-id); session cookie GET /tasks?teamSlug=itpro → 200."
+  },
+  "mcp_session": {
+    "user_adam_mcp": "timeout this run — prior recheck: full scopes; create_workspace gated by paid plan"
+  },
+  "bounty_candidate": false,
+  "residual": "Paid trial not available on itpro (trialEligible false). Scope-vs-paid gate for run_command/create_workspace still needs paid workspace; H-03 escalation hypothesis not reproduced.",
+  "artifacts": [
+    "targets/adam/evidence/h03-a02-credits-combined-itpro.js",
+    "targets/adam/evidence/h03-dcr-scope-verify-itpro.js",
+    "targets/adam/evidence/h03-token-downscope-test.js"
+  ]
+}

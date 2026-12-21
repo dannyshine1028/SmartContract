@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "taskId": "87684ab6-d74b-4647-8993-8a8da2386d21",
+  "taskTitle": "Bug Bounty Hunter",
+  "invite": {
+    "email": "itprosomething@hotmail.com",
+    "uiRole": "Can view",
+    "apiRole": "viewer",
+    "collaboratorId": "66de5d99-a39b-45d8-88d7-f9af5df348c2",
+    "status": "accepted",
+    "inviteUrl": "https://adam.new/chat/87684ab6-d74b-4647-8993-8a8da2386d21"
+  },
+  "tests_completed_read": {
+    "getTask": 200,
+    "getCollaborators_role": "viewer",
+    "fileContent_dannyshine_slug": { "status": 200, "marker": true },
+    "fileContent_itpro_slug": { "status": 200, "marker": true },
+    "ui_shareDisabled": true,
+    "ui_noMessageComposer": true
+  },
+  "tests_write_denial": {
+    "PATCH_title": { "status": 403, "message": "You have view-only access to this chat" },
+    "PATCH_shareMode": { "status": 403 },
+    "DELETE_task": { "status": 403 },
+    "DELETE_collaborator": { "status": 403 },
+    "POST_messages_continue": { "status": 403, "message": "You have view-only access to this chat" },
+    "POST_messages_raw": { "status": 400, "note": "invalid schema; use /messages/continue for authz signal" }
+  },
+  "conclusion": "Can view collaborator: read OK (task+file), writes denied (403). No bounty candidate."
+}

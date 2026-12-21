@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-15",
+  "session": "itpro (Hotmail), role collaborator accepted on shared task",
+  "taskId": "9cd9b20f-8649-4705-b824-87777e8dfc2d",
+  "collaboratorId": "c690bbd8-10df-4a6c-8900-ee33a0622159",
+  "inviteRoleObserved": "collaborator (UI invited as Can edit equivalent)",
+  "ui": {
+    "shareTaskButton": "disabled for itpro",
+    "messageComposer": "enabled"
+  },
+  "api_matrix_itpro": [
+    {
+      "method": "PATCH",
+      "path": "/tasks/{id}",
+      "body": { "shareMode": "public" },
+      "status": 403,
+      "message": "Only the task owner can update sharing"
+    },
+    {
+      "method": "DELETE",
+      "path": "/tasks/{id}",
+      "status": 403,
+      "message": "Only the chat owner can delete it"
+    },
+    {
+      "method": "DELETE",
+      "path": "/tasks/{id}/collaborators/{collaboratorId}",
+      "status": 403,
+      "message": "Only the chat owner can manage collaborators"
+    },
+    {
+      "method": "POST",
+      "path": "/tasks/{id}/collaborators",
+      "body": "{}",
+      "status": 400,
+      "note": "Validation failed (email missing); not 403 — authz runs after schema"
+    },
+    {
+      "method": "PATCH",
+      "path": "/tasks/{id}",
+      "body": { "title": "h09-probe" },
+      "status": 200,
+      "interpretation": "Collaborator CAN mutate task title (consistent with Can edit; revert title via owner or collaborator)"
+    }
+  ],
+  "flags": {
+    "taskTitleReverted": "2026-12-15 — restored to BB Share Test Marker (user-approved PATCH)"
+  },
+  "can_view": {
+    "taskId": "87684ab6-d74b-4647-8993-8a8da2386d21",
+    "taskTitle": "Bug Bounty Hunter",
+    "collaboratorId": "66de5d99-a39b-45d8-88d7-f9af5df348c2",
+    "session": "itpro Hotmail 2026-12-15",
+    "inviteRole": "viewer",
+    "collaboratorStatus": "accepted",
+    "ui": {
+      "shareTaskButton": "disabled",
+      "messageComposerInputs": "none (no textarea/contenteditable in task pane)"
+    },
+    "api_matrix_itpro_viewer": [
+      {
+        "method": "GET",
+        "path": "/tasks/{id}",
+        "status": 200,
+        "note": "Full task JSON incl. messages returned"
+      },
+      {
+        "method": "GET",
+        "path": "/tasks/{id}/collaborators",
+        "status": 200,
+        "bodyRole": "viewer"
+      },
+      {
+        "method": "GET",
+        "path": "/tasks/{id}/messages?limit=1",
+        "status": 404,
+        "note": "Same as Can edit matrix — GET messages route not exposed"
+      },
+      {
+        "method": "GET",
+        "path": "adam.new/api/teams/dannyshine/files/7ed2177e-…/content",
+        "status": 200,
+        "markerPresent": true,
+        "interpretation": "Viewer read on owner slug path (task collaborator access)"
+      },
+      {
+        "method": "GET",
+        "path": "adam.new/api/teams/itpro/files/7ed2177e-…/content",
+        "status": 200,
+        "markerPresent": true,
+        "interpretation": "Same file via itpro slug — not cross-tenant IDOR"
+      },
+      {
+        "method": "PATCH",
+        "path": "/tasks/{id}",
+        "body": { "title": "h09-viewer-probe" },
+        "status": 403,
+        "message": "You have view-only access to this chat"
+      },
+      {
+        "method": "PATCH",
+        "path": "/tasks/{id}",
+        "body": { "shareMode": "public" },
+        "status": 403,
+        "message": "Only the task owner can update sharing"
+      },
+      {
+        "method": "DELETE",
+        "path": "/tasks/{id}",
+        "status": 403,
+        "message": "Only the chat owner can delete it"
+      },
+      {
+        "method": "DELETE",
+        "path": "/tasks/{id}/collaborators/{collaboratorId}",
+        "status": 403,
+        "message": "Only the chat owner can manage collaborators"
+      },
+      {
+        "method": "POST",
+        "path": "/tasks/{id}/messages",
+        "body": "{ message: ... }",
+        "status": 400,
+        "note": "Schema validation before/alongside authz — not evidence of write"
+      },
+      {
+        "method": "POST",
+        "path": "/tasks/{id}/messages/continue",
+        "status": 403,
+        "message": "You have view-only access to this chat"
+      }
+    ],
+    "detailFile": "state/h09-can-view-invite-2026-12-15.json"
+  },
+  "bounty_candidate": false
+}
